@@ -130,7 +130,7 @@ const CATS=[
 ];
 const TEXT={
   "재물운":{
-    good:["들어오는 돈의 길이 넓어지는 해입니다. 미뤄 둔 정산이나 받을 돈을 올해 챙기세요.","작은 부업이나 새 거래처에서 꾸준한 수입이 생깁니다. 욕심보다 꾸준함이 이깁니다."],
+    good:["들어오는 돈의 길이 넓어지는 해입니다. 미뤄 둔 정산이나 받을 돈을 2027년 안에 챙기세요.","작은 부업이나 새 거래처에서 꾸준한 수입이 생깁니다. 욕심보다 꾸준함이 이깁니다."],
     mid:["나가는 힘이 들어오는 힘보다 크기 쉬운 해입니다. 믿을 만한 사람과 정보를 나누면 새는 돈이 줄어듭니다.","큰돈보다 작은 돈을 잘 지키는 해입니다. 고정 지출을 한 번 정리하면 여유가 생깁니다."],
     low:["충동 지출과 보증은 피하세요. 계약서는 하루 묵혀 두고 다시 읽는 습관이 돈을 지켜 줍니다.","돈이 들어와도 오래 머물지 않는 해입니다. 들어오는 즉시 나눠 담아 두세요."]},
   "직업운":{
@@ -161,11 +161,11 @@ function analyze(name,Y,M,D,H){
   const sc={}; const why={};
   CATS.forEach((c,i)=>{sc[c.k]=66+((seed>>>(i*5))%15);});
   // 2027 정미(丁未): 未=7
-  if(has(6)){sc["연애운"]+=7;why["연애운"]="사주에 말(午)이 있어 올해의 양(未)과 짝을 이룹니다. 인연운이 한층 좋아집니다.";}
-  if(has(11)||has(3)){sc["재물운"]+=4;const t=[has(11)?"돼지(亥)":"",has(3)?"토끼(卯)":""].filter(Boolean).join("·");why["재물운"]=`사주의 ${t} 기운이 올해의 양과 손을 잡습니다. 혼자보다 여럿이 함께하는 일에서 기회가 생깁니다.`;}
-  if(has(1)){sc["건강운"]-=8;why["건강운"]="사주의 소(丑)가 올해의 양(未)과 부딪칩니다. 무리한 일정은 줄이세요.";}
+  if(has(6)){sc["연애운"]+=7;why["연애운"]="사주에 말(午)이 있어 2027년의 양(未)과 짝을 이룹니다. 인연운이 한층 좋아집니다.";}
+  if(has(11)||has(3)){sc["재물운"]+=4;const t=[has(11)?"돼지(亥)":"",has(3)?"토끼(卯)":""].filter(Boolean).join("·");why["재물운"]=`사주의 ${t} 기운이 2027년의 양과 손을 잡습니다. 혼자보다 여럿이 함께하는 일에서 기회가 생깁니다.`;}
+  if(has(1)){sc["건강운"]-=8;why["건강운"]="사주의 소(丑)가 2027년의 양(未)과 부딪칩니다. 무리한 일정은 줄이세요.";}
   if(has(0)){sc["직업운"]+=3;}
-  if(has(10)){sc["사업운"]-=5;why["사업운"]="사주의 개(戌)가 올해의 양과 엇갈립니다. 계약 조건을 꼼꼼히 보세요.";}
+  if(has(10)){sc["사업운"]-=5;why["사업운"]="사주의 개(戌)가 2027년의 양과 엇갈립니다. 계약 조건을 꼼꼼히 보세요.";}
   if(has(2)){sc["사업운"]+=5;}
   // 일간과 丁火의 관계
   const E=Math.floor(p.ds/2);
@@ -193,7 +193,7 @@ function show(){
   const hourTxt=H>=0?HOURS[H].split(" ")[0]:"시간 모름";
   const pill=(t,s,b,me)=>s==null?`<div class="p"><small>${t}</small><div class="h">?<br>?</div><small>모름</small></div>`:`<div class="p${me?" me":""}"><small>${t}</small><div class="h">${STEM[s]}<br>${BR[b]}</div><small>${STEM_K[s]}${BR_K[b]}</small></div>`;
   let h=`<div class="sum"><div class="tag">2027년 정미년 운세</div><h2>${esc(name)} 님</h2><div class="sub">${Y}년 ${M}월 ${D}일 · ${hourTxt}</div>
-  <h3>올해는 ${best}이 가장 밝습니다</h3><div class="line">2027년은 ${TAG[best]}</div>
+  <h3>2027년은 ${best}이 가장 밝습니다</h3><div class="line">${TAG[best]}</div>
   ${CATS.map(c=>`<div class="bar"><span>${c.k}</span><span class="tr"><i style="width:${r.sc[c.k]}%"></i></span><b>${r.sc[c.k]}</b></div>`).join("")}</div>
   <div class="card pillars"><h3>나의 사주 여덟 글자</h3><div class="pgrid">
   ${pill("태어난 해",p.ys,p.yb)}${pill("태어난 달",p.ms,p.mb)}${pill("태어난 날",p.ds,p.db,1)}${pill("태어난 시",p.hs,p.hb)}</div>
@@ -213,7 +213,7 @@ function show(){
   $("form").classList.add("hidden");$("result").classList.remove("hidden");scrollTo(0,0);
   $("back").onclick=()=>{$("result").classList.add("hidden");$("form").classList.remove("hidden");scrollTo(0,0);};
   $("share").onclick=async()=>{
-    const t=`[2027년 ${name} 님의 운세]\n올해는 ${best}이 가장 밝습니다.\n`+CATS.map(c=>`${c.k} ${r.sc[c.k]}점 - ${c.txt}`).join("\n")+`\n\n${location.href}`;
+    const t=`[2027년 ${name} 님의 운세]\n2027년은 ${best}이 가장 밝습니다.\n`+CATS.map(c=>`${c.k} ${r.sc[c.k]}점 - ${c.txt}`).join("\n")+`\n\n${location.href}`;
     try{ if(navigator.share){await navigator.share({title:"2027년 나의 운세",text:t});return;} await navigator.clipboard.writeText(t); toast("결과를 복사했어요"); }catch(e){}
   };
 }
