@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2140">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>2027년 나의 운세</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#1a2140;color:#2a2a2a;font-family:-apple-system,"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:520px;margin:0 auto;padding:0 16px 40px}
+  .hero{position:relative;margin:0 -16px;padding:150px 24px 28px;background:linear-gradient(180deg,rgba(26,33,64,.05) 0,rgba(26,33,64,.55) 55%,#1a2140 100%),url('https://iholy21-blip.github.io/it-survivor-site/img/saju.jpg') center/cover,linear-gradient(180deg,#3a2c26,#1a2140);color:#fff}
+  .hero .tag{color:#e7b866;font-size:13px;font-weight:700}
+  .hero h1{font-size:30px;margin:6px 0 8px;letter-spacing:-.5px}
+  .hero p{margin:0;color:#cfd3df;font-size:14px}
+  .card{background:#faf6ee;border-radius:20px;padding:22px 20px;margin-top:16px}
+  label.t{display:block;font-weight:700;font-size:16px;margin:4px 0 10px}
+  label.t small{font-weight:400;color:#777;font-size:14px}
+  input,select{width:100%;font-size:17px;padding:14px;border:2px solid #e4ddcd;border-radius:14px;background:#fff;color:#222;font-family:inherit;appearance:none;-webkit-appearance:none}
+  select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23555'/%3E%3C/svg%3E") no-repeat right 14px center}
+  .row{display:flex;gap:8px}.row select:first-child{flex:1.3}.row select{flex:1}
+  .hint{font-size:13px;color:#777;margin:8px 0 18px}
+  .note{color:#aeb4c6;font-size:13px;text-align:center;margin:16px 0;line-height:1.6}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:18px;font-weight:700;background:#d6ad68;color:#2a1f10;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid #5a6280}
+  .actions{display:flex;gap:10px;margin-top:20px}.actions .ghost{flex:0 0 30%}
+  .sum{position:relative;margin-top:20px;border-radius:20px;padding:22px;color:#fff;background:linear-gradient(180deg,rgba(20,24,45,.55),rgba(20,24,45,.85)),url('https://iholy21-blip.github.io/it-survivor-site/img/saju.jpg') center/cover,linear-gradient(160deg,#3b302b,#1f2440)}
+  .sum .tag{color:#e7b866;font-size:13px;font-weight:700}
+  .sum h2{font-size:30px;margin:6px 0 4px}
+  .sum .sub{color:#d5d8e2;font-size:15px}
+  .sum h3{font-size:19px;margin:20px 0 4px}
+  .sum .line{color:#d5d8e2;font-size:15px;margin-bottom:14px}
+  .bar{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:700;font-size:15px}
+  .bar span:first-child{width:56px}.bar .tr{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25)}
+  .bar .tr i{display:block;height:100%;border-radius:3px;background:#fff}.bar b{width:30px;text-align:right}
+  .pillars h3{margin:0 0 14px;color:#5a4320;font-size:18px}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .p{background:#fff;border:1px solid #e4ddcd;border-radius:12px;text-align:center;padding:10px 4px}
+  .p.me{border:2px solid #d6ad68}
+  .p small{display:block;color:#888;font-size:12px}
+  .p .h{font-size:24px;line-height:1.3;margin:4px 0;font-family:serif}
+  .box{background:#f3e7cc;border-radius:12px;padding:16px;margin-top:14px;line-height:1.7;font-size:15px}
+  .fc{background:#faf6ee;border-radius:20px;padding:20px;margin-top:14px}
+  .fh{display:flex;align-items:center;gap:10px}
+  .ic{width:34px;height:34px;border-radius:50%;background:#1f2647;color:#e7b866;display:flex;align-items:center;justify-content:center;font-family:serif;font-weight:700}
+  .fh h4{margin:0;flex:1;font-size:19px}
+  .badge{color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px}
+  .score{font-size:44px;font-weight:800;margin:8px 0 4px}.score small{font-size:16px;font-weight:400;color:#666}
+  .tr2{height:8px;border-radius:4px;background:#e7e0d1}.tr2 i{display:block;height:100%;border-radius:4px}
+  .fc p{line-height:1.7;margin:12px 0 0;font-size:16px}
+  .fc .why{border-left:3px solid #d6ad68;padding-left:12px;color:#666;font-size:14px}
+  .hidden{display:none}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <section id="form">
+    <div class="hero">
+      <div class="tag">정미년 · 붉은 양의 해</div>
+      <h1>2027년 나의 운세</h1>
+      <p>태어난 날로 보는 재물운 · 직업운 · 사업운 · 연애운 · 건강운</p>
+    </div>
+    <div class="card">
+      <label class="t" for="name">이름</label>
+      <input id="name" type="text" placeholder="이름을 입력하세요" autocomplete="off">
+      <label class="t" style="margin-top:20px">생년월일 <small>(양력)</small></label>
+      <div class="row"><select id="y"></select><select id="m"></select><select id="d"></select></div>
+      <div class="hint">음력 생일은 양력으로 바꿔서 넣어 주세요.</div>
+      <label class="t" for="h">태어난 시간</label>
+      <select id="h"></select>
+      <div class="hint" style="margin-bottom:0">모르면 '모름'을 고르세요. 나머지로 풀어 드립니다.</div>
+    </div>
+    <p class="note">재미로 보는 운세입니다. 입력한 정보는 어디에도 저장되지 않습니다.</p>
+    <button class="btn" id="go">운세 확인하기</button>
+  </section>
+
+  <section id="result" class="hidden"></section>
+</main>
+<script>
+const STEM="甲乙丙丁戊己庚辛壬癸", STEM_K="갑을병정무기경신임계";
+const BR="子丑寅卯辰巳午未申酉戌亥", BR_K="자축인묘진사오미신유술해";
+const BR_ANI=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+const BR_EL=[4,2,0,0,2,1,1,2,3,3,2,4]; // 0木1火2土3金4水
+const EL_K=["나무","불","흙","쇠","물"];
+const HOURS=["자시 (밤 11시 ~ 새벽 1시)","축시 (새벽 1시 ~ 3시)","인시 (새벽 3시 ~ 5시)","묘시 (아침 5시 ~ 7시)","진시 (아침 7시 ~ 9시)","사시 (아침 9시 ~ 11시)","오시 (낮 11시 ~ 1시)","미시 (낮 1시 ~ 3시)","신시 (오후 3시 ~ 5시)","유시 (오후 5시 ~ 7시)","술시 (저녁 7시 ~ 9시)","해시 (밤 9시 ~ 11시)"];
+const $=id=>document.getElementById(id);
+
+// 입력 채우기
+(function(){
+  const y=$("y"),m=$("m"),d=$("d"),h=$("h");
+  for(let i=2026;i>=1930;i--) y.add(new Option(i+"년",i));
+  y.value=1970;
+  for(let i=1;i<=12;i++) m.add(new Option(i+"월",i));
+  const fillD=()=>{const n=new Date(+y.value,+m.value,0).getDate(),v=+d.value||1;d.innerHTML="";for(let i=1;i<=n;i++)d.add(new Option(i+"일",i));d.value=Math.min(v,n);};
+  y.onchange=m.onchange=fillD; fillD();
+  h.add(new Option("모름",-1));
+  HOURS.forEach((t,i)=>h.add(new Option(t,i)));
+})();
+
+// 절기 기준 월 시작일(근사값): 寅월=2/4 ...
+const TERM=[[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,8],[9,8],[10,8],[11,7],[12,7]];
+function pillars(Y,M,D,H){
+  // 연주: 입춘 전이면 전년도
+  let yy=(M<2||(M===2&&D<4))?Y-1:Y;
+  const ys=((yy-4)%10+10)%10, yb=((yy-4)%12+12)%12;
+  // 월주: 寅월부터 몇 번째인지
+  let mi=11; // 丑월(1월 6일~입춘 전)
+  if(M===1&&D<6) mi=10; // 子월
+  for(let i=TERM.length-1;i>=0;i--){const[tm,td]=TERM[i];if(M>tm||(M===tm&&D>=td)){mi=i;break;}}
+  if(M===1) mi=(D<6)?10:11;
+  const ms=((ys%5)*2+2+mi)%10, mb=(2+mi)%12;
+  // 일주
+  const days=Math.floor(Date.UTC(Y,M-1,D)/864e5);
+  const di=((days+17)%60+60)%60, ds=di%10, db=di%12;
+  let hs=null,hb=null;
+  if(H>=0){hb=H;hs=((ds%5)*2+H)%10;}
+  return {ys,yb,ms,mb,ds,db,hs,hb};
+}
+
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+
+const CATS=[
+  {k:"재물운",ic:"財"},{k:"직업운",ic:"官"},{k:"사업운",ic:"業"},{k:"연애운",ic:"緣"},{k:"건강운",ic:"康"}
+];
+const TEXT={
+  "재물운":{
+    good:["들어오는 돈의 길이 넓어지는 해입니다. 미뤄 둔 정산이나 받을 돈을 올해 챙기세요.","작은 부업이나 새 거래처에서 꾸준한 수입이 생깁니다. 욕심보다 꾸준함이 이깁니다."],
+    mid:["나가는 힘이 들어오는 힘보다 크기 쉬운 해입니다. 믿을 만한 사람과 정보를 나누면 새는 돈이 줄어듭니다.","큰돈보다 작은 돈을 잘 지키는 해입니다. 고정 지출을 한 번 정리하면 여유가 생깁니다."],
+    low:["충동 지출과 보증은 피하세요. 계약서는 하루 묵혀 두고 다시 읽는 습관이 돈을 지켜 줍니다.","돈이 들어와도 오래 머물지 않는 해입니다. 들어오는 즉시 나눠 담아 두세요."]},
+  "직업운":{
+    good:["혼자보다 동료와 함께할 때 성과가 납니다. 도움을 청하는 일을 미루지 마세요.","그동안 쌓은 실력이 드러나는 해입니다. 맡겨진 일에 이름을 남기세요."],
+    mid:["자리가 흔들리지는 않지만 크게 오르지도 않는 해입니다. 배우는 일에 시간을 쓰면 다음 해가 달라집니다.","익숙한 일을 새 방식으로 바꿔 보는 시도가 평가를 끌어올립니다."],
+    low:["윗사람과의 말이 엇갈리기 쉬운 해입니다. 중요한 내용은 글로 남겨 두세요.","이직이나 퇴사는 서두르지 마세요. 하반기에 판단해도 늦지 않습니다."]},
+  "사업운":{
+    good:["새로 벌인 일이 자리를 잡는 해입니다. 첫 고객을 단골로 만드는 데 힘을 쓰세요.","손을 내미는 사람이 많은 해입니다. 협업 제안은 조건만 맞으면 받아 보세요."],
+    mid:["새로 벌이기보다 마음 맞는 사람과 나누어 맡으면 오래 갑니다. 큰 결정은 혼자 내리지 마세요.","확장보다 정리가 먼저인 해입니다. 남는 일과 버릴 일을 나눠 보세요."],
+    low:["무리한 투자와 확장은 미루세요. 버티는 것만으로 내년의 기회가 남습니다.","동업과 큰 계약은 꼼꼼히 따져 보세요. 말로 한 약속은 남지 않습니다."]},
+  "연애운":{
+    good:["친구처럼 편한 사람이 곁에 있을 때 마음이 놓입니다. 오래 알던 사람과 가까워지기 좋은 해입니다.","먼저 연락하는 쪽이 웃는 해입니다. 미뤄 둔 안부를 전해 보세요."],
+    mid:["관계가 천천히 깊어지는 해입니다. 서두르지 않으면 좋은 인연이 남습니다.","새 사람보다 곁에 있는 사람을 다시 보게 되는 해입니다."],
+    low:["말 한마디에 오해가 생기기 쉬운 해입니다. 서운한 일은 그날 풀고 넘어가세요.","혼자만의 시간이 필요한 해입니다. 나를 먼저 챙기면 인연도 따라옵니다."]},
+  "건강운":{
+    good:["몸이 가볍게 움직이는 해입니다. 새 운동을 시작하기 좋습니다.","사람들과 함께하는 활동이 몸과 마음을 살려 주는 해입니다. 같이 걷거나 운동할 사람을 정해 두면 꾸준해집니다."],
+    mid:["사람들과 함께하는 활동이 몸과 마음을 살려 주는 해입니다. 같이 걷거나 운동할 사람을 정해 두면 꾸준해집니다.","무리만 하지 않으면 무난한 해입니다. 잠드는 시간을 일정하게 지켜 보세요."],
+    low:["피로가 쌓이기 쉬운 해입니다. 쉬는 날을 달력에 먼저 적어 두세요.","환절기에 컨디션이 흔들리기 쉽습니다. 정기 검진 일정을 미리 잡아 두세요."]}
+};
+const TAG={"재물운":"작은 돈을 잘 모으면 큰 길이 열리는 해입니다","직업운":"하던 일에서 인정받는 해입니다","사업운":"좋은 짝을 만나 일이 커지는 해입니다","연애운":"곁의 사람에게 기대면 길이 보이는 해입니다","건강운":"몸을 챙긴 만큼 돌려받는 해입니다"};
+const ME={0:"곧게 자라는 큰 나무처럼 바르고 꿋꿋한 사람이에요.",1:"풀과 꽃처럼 부드럽지만 끈질긴 사람이에요.",2:"한낮의 해처럼 밝고 숨김없는 사람이에요.",3:"촛불처럼 따뜻하고 섬세한 사람이에요.",4:"큰 산처럼 듬직하고 믿음직한 사람이에요.",5:"기름진 밭처럼 품이 넓은 사람이에요.",6:"단단한 바위처럼 결단력 있는 사람이에요.",7:"빛나는 보석처럼 깔끔하고 예리한 사람이에요.",8:"넓은 바다처럼 생각이 깊은 사람이에요.",9:"이슬비처럼 조용히 스며드는 사람이에요."};
+
+function analyze(name,Y,M,D,H){
+  const p=pillars(Y,M,D,H);
+  const brs=[p.yb,p.mb,p.db].concat(p.hb!=null?[p.hb]:[]);
+  const has=b=>brs.includes(b);
+  const seed=hash(name+"|"+Y+M+D+"|"+H);
+  const sc={}; const why={};
+  CATS.forEach((c,i)=>{sc[c.k]=66+((seed>>>(i*5))%15);});
+  // 2027 정미(丁未): 未=7
+  if(has(6)){sc["연애운"]+=7;why["연애운"]="사주에 말(午)이 있어 올해의 양(未)과 짝을 이룹니다. 인연운이 한층 좋아집니다.";}
+  if(has(11)||has(3)){sc["재물운"]+=4;const t=[has(11)?"돼지(亥)":"",has(3)?"토끼(卯)":""].filter(Boolean).join("·");why["재물운"]=`사주의 ${t} 기운이 올해의 양과 손을 잡습니다. 혼자보다 여럿이 함께하는 일에서 기회가 생깁니다.`;}
+  if(has(1)){sc["건강운"]-=8;why["건강운"]="사주의 소(丑)가 올해의 양(未)과 부딪칩니다. 무리한 일정은 줄이세요.";}
+  if(has(0)){sc["직업운"]+=3;}
+  if(has(10)){sc["사업운"]-=5;why["사업운"]="사주의 개(戌)가 올해의 양과 엇갈립니다. 계약 조건을 꼼꼼히 보세요.";}
+  if(has(2)){sc["사업운"]+=5;}
+  // 일간과 丁火의 관계
+  const E=Math.floor(p.ds/2);
+  if(E===4){sc["재물운"]+=4;} // 물 일간에 불은 재물
+  if(E===3){sc["직업운"]+=5;} // 쇠 일간에 불은 관(직장)
+  if(E===0){sc["사업운"]+=4;} // 나무 일간이 불을 냄
+  CATS.forEach(c=>sc[c.k]=Math.max(52,Math.min(95,sc[c.k])));
+  // 신강·신약
+  const chars=[[p.ys,"s"],[p.yb,"b"],[p.ms,"s"],[p.mb,"b"],[p.db,"b"]];
+  if(p.hs!=null)chars.push([p.hs,"s"],[p.hb,"b"]);
+  const el=([v,t])=>t==="s"?Math.floor(v/2):BR_EL[v];
+  const sup=chars.filter(c=>{const e=el(c);return e===E||e===(E+4)%5;}).length;
+  const strong=sup*2>=chars.length;
+  return {p,sc,why,strong,E};
+}
+
+function band(v){return v>=78?["좋음","#2f7d5b"]:v>=65?["보통","#b07d22"]:["주의","#b44a3a"];}
+
+function show(){
+  const name=$("name").value.trim()||"익명";
+  const Y=+$("y").value,M=+$("m").value,D=+$("d").value,H=+$("h").value;
+  const r=analyze(name,Y,M,D,H), p=r.p;
+  const best=CATS.map(c=>c.k).sort((a,b)=>r.sc[b]-r.sc[a])[0];
+  const hourTxt=H>=0?HOURS[H].split(" ")[0]:"시간 모름";
+  const pill=(t,s,b,me)=>s==null?`<div class="p"><small>${t}</small><div class="h">?<br>?</div><small>모름</small></div>`:`<div class="p${me?" me":""}"><small>${t}</small><div class="h">${STEM[s]}<br>${BR[b]}</div><small>${STEM_K[s]}${BR_K[b]}</small></div>`;
+  let h=`<div class="sum"><div class="tag">2027년 정미년 운세</div><h2>${esc(name)} 님</h2><div class="sub">${Y}년 ${M}월 ${D}일 · ${hourTxt}</div>
+  <h3>올해는 ${best}이 가장 밝습니다</h3><div class="line">2027년은 ${TAG[best]}</div>
+  ${CATS.map(c=>`<div class="bar"><span>${c.k}</span><span class="tr"><i style="width:${r.sc[c.k]}%"></i></span><b>${r.sc[c.k]}</b></div>`).join("")}</div>
+  <div class="card pillars"><h3>나의 사주 여덟 글자</h3><div class="pgrid">
+  ${pill("태어난 해",p.ys,p.yb)}${pill("태어난 달",p.ms,p.mb)}${pill("태어난 날",p.ds,p.db,1)}${pill("태어난 시",p.hs,p.hb)}</div>
+  <div class="box">나를 나타내는 글자는 <b>${STEM[p.ds]}(${STEM_K[p.ds]})</b>입니다. ${ME[p.ds]} 사주 전체로 보면 타고난 힘이 <b>${r.strong?"강한 편":"약한 편"}</b>입니다.</div></div>`;
+  const seed=hash(name+Y+M+D);
+  CATS.forEach((c,i)=>{
+    const v=r.sc[c.k],[lb,col]=band(v),key=v>=78?"good":v>=65?"mid":"low";
+    const arr=TEXT[c.k][key], txt=arr[(seed>>>i)%arr.length];
+    h+=`<div class="fc"><div class="fh"><div class="ic">${c.ic}</div><h4>${c.k}</h4><span class="badge" style="background:${col}">${lb}</span></div>
+    <div class="score" style="color:${col}">${v} <small>/ 100점</small></div><div class="tr2"><i style="width:${v}%;background:${col}"></i></div>
+    <p>${txt}</p>${r.why[c.k]?`<p class="why">${r.why[c.k]}</p>`:""}</div>`;
+    c.txt=txt;
+  });
+  h+=`<p class="note">재미로 보는 운세입니다. 중요한 결정은 스스로 판단하세요.<br>건강운은 생활 습관 참고용이며 진단이 아닙니다. 몸이 불편하면 병원에서 확인하세요.</p>
+  <div class="actions"><button class="btn ghost" id="back">다시 보기</button><button class="btn" id="share">결과 복사해서 보내기</button></div>`;
+  $("result").innerHTML=h;
+  $("form").classList.add("hidden");$("result").classList.remove("hidden");scrollTo(0,0);
+  $("back").onclick=()=>{$("result").classList.add("hidden");$("form").classList.remove("hidden");scrollTo(0,0);};
+  $("share").onclick=async()=>{
+    const t=`[2027년 ${name} 님의 운세]\n올해는 ${best}이 가장 밝습니다.\n`+CATS.map(c=>`${c.k} ${r.sc[c.k]}점 - ${c.txt}`).join("\n")+`\n\n${location.href}`;
+    try{ if(navigator.share){await navigator.share({title:"2027년 나의 운세",text:t});return;} await navigator.clipboard.writeText(t); toast("결과를 복사했어요"); }catch(e){}
+  };
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
+$("go").onclick=show;
+
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "2027년 나의 운세",
+  "short_name": "신년운세",
+  "description": "태어난 날로 보는 2027년 정미년 운세",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2140",
+  "theme_color": "#1a2140",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
