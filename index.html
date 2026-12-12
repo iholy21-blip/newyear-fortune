@@ -93,10 +93,11 @@ const $=id=>document.getElementById(id);
 // 입력 채우기
 (function(){
   const y=$("y"),m=$("m"),d=$("d"),h=$("h");
+  y.add(new Option("태어난 해",""));
   for(let i=2026;i>=1930;i--) y.add(new Option(i+"년",i));
-  y.value=1970;
+  y.value="";
   for(let i=1;i<=12;i++) m.add(new Option(i+"월",i));
-  const fillD=()=>{const n=new Date(+y.value,+m.value,0).getDate(),v=+d.value||1;d.innerHTML="";for(let i=1;i<=n;i++)d.add(new Option(i+"일",i));d.value=Math.min(v,n);};
+  const fillD=()=>{const n=new Date(+y.value||2000,+m.value,0).getDate(),v=+d.value||1;d.innerHTML="";for(let i=1;i<=n;i++)d.add(new Option(i+"일",i));d.value=Math.min(v,n);};
   y.onchange=m.onchange=fillD; fillD();
   h.add(new Option("모름",-1));
   HOURS.forEach((t,i)=>h.add(new Option(t,i)));
@@ -185,6 +186,7 @@ function band(v){return v>=78?["좋음","#2f7d5b"]:v>=65?["보통","#b07d22"]:["
 
 function show(){
   const name=$("name").value.trim()||"익명";
+  if(!$("y").value){$("y").focus();toast("태어난 해를 골라 주세요");return;}
   const Y=+$("y").value,M=+$("m").value,D=+$("d").value,H=+$("h").value;
   const r=analyze(name,Y,M,D,H), p=r.p;
   const best=CATS.map(c=>c.k).sort((a,b)=>r.sc[b]-r.sc[a])[0];
